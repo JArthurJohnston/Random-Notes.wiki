@@ -17,6 +17,8 @@ EndSection
 ```
 Note: shout out to [this guide](https://linuxhint.com/map-a-mouse-button-in-linux/) where I learned how most of this works.
 
+# How it works
+
 ## Part 1: Find your mouse
 
 Run `xinput list` to get a list of input devices. This should look something like:
