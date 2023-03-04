@@ -1,5 +1,20 @@
 This requires xinput. Make sure its installed first
 
+# TLDR
+
+Create the an xorg config file:
+```
+sudo touch /usr/share/X11/xorg.conf.d/evoluent-mouse.conf
+sudo nano /usr/share/X11/xorg.conf.d/evoluent-mouse.conf
+```
+and paste in the following:
+```
+Section "InputClass"
+Identifier "Evoluent"
+MatchUSBID "1a7c:0191"
+Option "ButtonMapping" "1 3 2 4 5 6 7 0 9 8"
+EndSection
+```
 Note: shout out to [this guide](https://linuxhint.com/map-a-mouse-button-in-linux/) where I learned how most of this works.
 
 ## Part 1: Find your mouse
