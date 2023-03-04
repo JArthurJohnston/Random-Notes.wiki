@@ -45,3 +45,23 @@ You can run `xinput set-button-map 8 1 3 2 4 5 6 7 0 9 8` to remap the buttons. 
 ## Disabling buttons
 
 If some buttons arent working properly, you can replace them with '0'. My mouse is a bit old, and its forward button (button 8) doesnt always click properly when I use it. Id rather just disable it, rather than deal with janky inputs.
+
+## Making the changes permanent
+
+Run lsusb to get a list of devices, it will look like
+
+Bus 004 Device 005: ID 2833:0083 Oculus VR, Inc. Quest
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 006 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 002: ID 0b05:189d ASUSTek Computer, Inc. Xonar SoundCard
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 005 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 003: ID 0461:4002 Primax Electronics, Ltd GamaKay LK67 Keyboard
+Bus 001 Device 002: ID 045e:028e Microsoft Corp. Xbox360 Controller
+Bus 001 Device 004: ID 1a7c:0191 Evoluent VerticalMouse 4
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+
+We're looking for this line
+
+Bus 001 Device 004: ID 1a7c:0191 Evoluent VerticalMouse 4. In particular, we're looking for the device id '1a7c:0191'
