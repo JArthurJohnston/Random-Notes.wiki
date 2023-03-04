@@ -49,7 +49,7 @@ If some buttons arent working properly, you can replace them with '0'. My mouse 
 ## Making the changes permanent
 
 Run lsusb to get a list of devices, it will look like
-
+```
 Bus 004 Device 005: ID 2833:0083 Oculus VR, Inc. Quest
 Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
@@ -61,7 +61,21 @@ Bus 001 Device 003: ID 0461:4002 Primax Electronics, Ltd GamaKay LK67 Keyboard
 Bus 001 Device 002: ID 045e:028e Microsoft Corp. Xbox360 Controller
 Bus 001 Device 004: ID 1a7c:0191 Evoluent VerticalMouse 4
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
-
+```
 We're looking for this line
 
-Bus 001 Device 004: ID 1a7c:0191 Evoluent VerticalMouse 4. In particular, we're looking for the device id '1a7c:0191'
+`Bus 001 Device 004: ID 1a7c:0191 Evoluent VerticalMouse 4`. In particular, we're looking for the device id '1a7c:0191'
+
+### Make a new xorg config file
+
+We'll need to make a new file in the xorg.conf.d folder. To do this run `sudo touch /usr/share/X11/xorg.conf.d/evoluent-mouse.conf` Where 'evoluent-mouse.conf' is the name you want to give the file (it can be anything)
+
+Then open that file in your editor of choice (required sudo), then paste in
+```
+Section "InputClass"
+Identifier "Evoluent"
+MatchUSBID "1a7c:0191"
+Option "ButtonMapping" "1 3 2 4 5 6 7 0 9 8"
+EndSection
+```
+Replace the MatchUSBID value with the id you found from lsusb. and the Option "ButtonMapping" value with your mapping.
