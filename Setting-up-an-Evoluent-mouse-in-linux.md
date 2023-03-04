@@ -1,5 +1,7 @@
 This requires xinput. Make sure its installed first
 
+Note: shout out to [this guide](https://linuxhint.com/map-a-mouse-button-in-linux/) where I learned how most of this works.
+
 ## Part 1: Find your mouse
 
 Run `xinput list` to get a list of input devices. This should look something like:
@@ -18,5 +20,24 @@ We're looking for the line that reads "⎜   ↳ Evoluent VerticalMouse 4 id=8	[
 
 ## Take a look at the default layout
 
-Run `xinput get-button-map` this should return something like `1 2 3 4 5 6 7 8 9 10`. Each one of these numbers map to a button on the mouse.
+Run `xinput get-button-map 8` Where "8" is the code you found earlier. This should return something like `1 2 3 4 5 6 7 8 9 10`. Each one of these codes map to a button on the mouse.
 
+## Figure out the buttons
+
+you can run xinput list 8 to get a detailed description of each button. This includes each button's label. On my evoluent mouse this was "Button Left" "Button Middle" "Button Right" "Button Wheel Up" "Button Wheel Down" "Button Horiz Wheel Left" "Button Horiz Wheel Right" "Button Side" "Button Extra" "Button Forward"
+
+Even with these descriptions, it still may be difficult to know which button is which. To figure it out for sure, use xinput test.
+
+### Testing the mouse
+
+You can use `xinput test 8`. While this is running, xinput will print whatever your mouse is doing to your terminal. Every movement and click will be printed, so try not to move the mouse too much. You can click each button to figure out their codes. For example, if you left-click, you should see
+```
+button press   1 
+button release 1 
+```
+Which means the code 1 maps to your left click. 
+
+Evoluent mice use three buttons, So left click is 1, middle click is 2, and right click is 3. I like to swap buttons 2 and 3 to make it feel more like a regular 2-button mouse. I also want the button under my thumb (button 10 in the map) to be my back button. So Ill swap buttons 6 and 10
+
+## Remap the buttons
+You can run `xinput set-button-map 8 1 3 2 4 5 10 7 8 9 6` to remap the buttons. In this example I've swapped buttons 2 & 3, and buttons 6 and 10.
