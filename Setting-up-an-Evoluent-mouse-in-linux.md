@@ -40,4 +40,8 @@ Which means the code 1 maps to your left click.
 Evoluent mice use three buttons, So left click is 1, middle click is 2, and right click is 3. I like to swap buttons 2 and 3 to make it feel more like a regular 2-button mouse. I also want the button under my thumb (button 10 in the map) to be my back button. So Ill swap buttons 6 and 10
 
 ## Remap the buttons
-You can run `xinput set-button-map 8 1 3 2 4 5 10 7 8 9 6` to remap the buttons. In this example I've swapped buttons 2 & 3, and buttons 6 and 10.
+You can run `xinput set-button-map 8 1 3 2 4 5 8 7 0 9 10` to remap the buttons. In this example I've swapped buttons 2 & 3, and buttons 6 and 8. And Ive straight up disabled button 8.
+
+## Disabling buttons
+
+If some buttons arent working properly, you can replace them with '0'. My mouse is a bit old, and its forward button (button 8) doesnt always click properly when I use it. Id rather just disable it, rather than deal with janky inputs.
