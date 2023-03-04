@@ -1,5 +1,3 @@
-# Setting up an Evoluent Mouse
-
 This requires xinput. Make sure its installed first
 
 ## Part 1: Find your mouse
