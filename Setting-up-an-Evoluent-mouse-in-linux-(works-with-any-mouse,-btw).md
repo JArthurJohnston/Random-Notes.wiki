@@ -2,12 +2,14 @@ This requires xinput. Make sure its installed first
 
 # TLDR
 
+Use `lsusb` to find the id of the mouse. (ex: 1a7c:0191)
+
 Create the an xorg config file:
 ```
 sudo touch /usr/share/X11/xorg.conf.d/evoluent-mouse.conf
 sudo nano /usr/share/X11/xorg.conf.d/evoluent-mouse.conf
 ```
-and paste in the following:
+and paste in the following with the id you found:
 ```
 Section "InputClass"
 Identifier "Evoluent"
